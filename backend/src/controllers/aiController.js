@@ -81,7 +81,7 @@ const summarizeEventComments = async (req, res) => {
             });
         }
 
-        // 3. Retrieve the latest 100 comments of THIS event only
+        // 3. Retrieve the latest comments of THIS event only
         const comments = await Comment.find({
             event: event._id
         })
