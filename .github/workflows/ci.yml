@@ -23,3 +23,18 @@ jobs:
       - run: npm run test:ci
       - name: Docker build check
         run: docker build -t eventify-backend .
+
+  # Runs only if the test job passes, and only for pushes to main
+  deploy:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm install -g @railway/cli
+      - run: railway up --service backend --ci
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAWY_TOKEN }}
