@@ -53,6 +53,8 @@ before(async () => {
         title: "Draft event", description: "d", category: "x", date: new Date(Date.now() + 30 * 86400000).toISOString(),
         venue: { name: "n", address: "a" }, capacity: 10 } });
     E.e3 = draft.data.event._id;
+    // New events are published by default, so make this one a draft explicitly
+    await db.collection("events").updateOne({ _id: h.oid(E.e3) }, { $set: { status: "draft" } });
     await tt(orgA, E.e3, "D", 5, 4);
 
     // E4: published, booked, one ticket checked in, then cancelled by the organizer

@@ -1,0 +1,12 @@
+node_modules
+.env
+.env.*
+.git
+.gitignore
+Dockerfile
+.dockerignore
+compose.yaml
+tests
+npm-debug.log*
+attendee-tokens.json
+booking-concurrency-results.json
