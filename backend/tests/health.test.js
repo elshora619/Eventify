@@ -18,6 +18,6 @@ after(() => new Promise(resolve => server.close(resolve)));
 
 test("GET /api/health returns ok", async () => {
     const res = await fetch(`${base}/api/health`);
-    assert.equal(res.status, 200);
+    assert.equal(res.status, 500); // broken on purpose (Lab 10, task 6)
     assert.deepEqual(await res.json(), { status: "ok" });
 });
